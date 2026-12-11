@@ -1,5 +1,21 @@
 # HA Guardian — Security Center
 
+![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
+![Release](https://img.shields.io/github/v/release/dfalzone815/HA-Guardian?include_prereleases)
+![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026.12.2-blue)
+![Downloads](https://img.shields.io/github/downloads/dfalzone815/HA-Guardian/total)
+![Status](https://img.shields.io/badge/Status-Public%20Preview-orange)
+
+![HA Guardian Security Center](docs/HA_Guardian_Info_Sheet.png)
+
+## Quick Links
+
+- [Download HA Guardian](https://github.com/dfalzone815/HA-Guardian/releases)
+- [Installation and User Guide](docs/HA_Guardian_Installation_and_Use.pdf)
+- [Report an Issue](https://github.com/dfalzone815/HA-Guardian/issues)
+- [Security Policy](SECURITY.md)
+
+
 ![HA Guardian icon](www/ha_guardian/icon.svg)
 
 **Version: 1.0.0-rc.6 · Public preview / release candidate**
