@@ -1,0 +1,272 @@
+sync_feeds:
+  name: Synchronize feeds
+  description: Refresh enabled threat feeds (five minute cooldown).
+lookup_ip:
+  name: Look up IP
+  description: Check public source IP against threat feeds and optional AbuseIPDB.
+  fields:
+    ip:
+      required: true
+      selector:
+        text: null
+allowlist_add:
+  name: Add allowlist override
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+    description:
+      selector:
+        text: {}
+    duration:
+      selector:
+        select:
+          options:
+          - permanent
+          - 1h
+          - 24h
+          - 7d
+          - 30d
+allowlist_remove:
+  name: Remove allowlist override
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+allowlist_list:
+  name: List allowlist
+blacklist_add:
+  name: Add blacklist rule
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+    description:
+      selector:
+        text: {}
+    duration:
+      selector:
+        select:
+          options:
+          - permanent
+          - 1h
+          - 24h
+          - 7d
+          - 30d
+blacklist_remove:
+  name: Remove blacklist rule
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+blacklist_list:
+  name: List blacklist
+runtime_unban:
+  name: Release Guardian runtime ban
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+runtime_list:
+  name: List Guardian runtime bans
+automatic_mode:
+  name: Set automatic IPS mode
+  description: Enable production enforcement or disable Guardian enforcement for recovery.
+    Native Home Assistant IP banning is independent.
+  fields:
+    mode:
+      required: true
+      selector:
+        select:
+          options:
+          - disabled
+          - active
+automatic_status:
+  name: Automatic IPS status
+  description: Return native security health and recent automatic policy decisions.
+automatic_config:
+  name: Configure automatic ban durations
+  fields:
+    reputation_seconds:
+      required: true
+      selector:
+        number:
+          min: 60
+          max: 604800
+          mode: box
+    feed_seconds:
+      required: true
+      selector:
+        number:
+          min: 60
+          max: 604800
+          mode: box
+production_config:
+  name: Configure production policy
+  description: Set optional policy fields. Startup active requires already commissioned
+    active mode.
+  fields:
+    confidence:
+      selector:
+        number:
+          min: 75
+          max: 100
+          mode: box
+    reports:
+      selector:
+        number:
+          min: 1
+          max: 10000
+          mode: box
+    age_days:
+      selector:
+        number:
+          min: 1
+          max: 30
+          mode: box
+    capacity:
+      selector:
+        number:
+          min: 10
+          max: 1000
+          mode: box
+    startup_active:
+      selector:
+        boolean: {}
+    restore_bans:
+      selector:
+        boolean: {}
+    proactive_manual:
+      selector:
+        boolean: {}
+    proactive_feeds:
+      selector:
+        boolean: {}
+    behavioral:
+      selector:
+        boolean: {}
+    permanent_escalation:
+      selector:
+        boolean: {}
+    preauth_enabled:
+      selector:
+        boolean: {}
+    ban_policy:
+      selector:
+        select:
+          options:
+          - temporary
+          - high
+          - repeat
+          - all
+    permanent_confidence:
+      selector:
+        number:
+          min: 95
+          max: 100
+          mode: box
+    permanent_reports:
+      selector:
+        number:
+          min: 10
+          max: 10000
+          mode: box
+    permanent_age_days:
+      selector:
+        number:
+          min: 1
+          max: 30
+          mode: box
+    geo_mode:
+      selector:
+        select:
+          options:
+          - 'off'
+          - allow
+          - deny
+    geo_unknown:
+      selector:
+        boolean: {}
+    countries:
+      selector:
+        object: {}
+    provider_modes:
+      selector:
+        object: {}
+ban_promote:
+  name: Add permanent ban
+  description: Create an exact-IP permanent blacklist rule. Proactive manual policy
+    must be enabled for immediate enforcement.
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+    description:
+      selector:
+        text: {}
+ban_inventory:
+  name: Full ban inventory
+  description: List native, Guardian runtime and saved bans, policies and settings.
+ban_forget:
+  name: Forget exact-IP ban
+  description: Remove saved automatic record, exact manual blacklist rule and Guardian
+    runtime entry. Feed or CIDR policy can still match.
+  fields:
+    ip:
+      required: true
+      selector:
+        text: {}
+dashboard_status:
+  name: Security Center status
+  description: Read bounded administrator dashboard data.
+feed_entries:
+  name: Cached feed entries
+  description: Retrieve a page of cached intelligence entries.
+  fields:
+    feed:
+      required: true
+      selector:
+        text: null
+    offset:
+      selector:
+        number:
+          min: 0
+          max: 100000
+          mode: box
+    limit:
+      selector:
+        number:
+          min: 1
+          max: 200
+          mode: box
+    query:
+      selector:
+        text: null
+feed_option:
+  name: Optional feed control
+  description: Enable or disable an optional threat feed. Enforcement is independently
+    configured.
+  fields:
+    feed:
+      required: true
+      selector:
+        select:
+          options:
+          - blocklist_de
+          - emerging_threats
+          - feodo
+          - dshield
+    enabled:
+      required: true
+      selector:
+        boolean: null
+geo_reload:
+  name: Reload country database
+  description: Load the locally installed DB-IP Country Lite CSV gzip database. Existing
+    valid data is retained on failure.

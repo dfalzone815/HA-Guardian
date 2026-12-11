@@ -1,0 +1,42 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "HA Guardian",
+        "description": "Install HA Guardian. Enforcement is disabled until an administrator enables it."
+      }
+    },
+    "abort": {
+      "already_configured": "HA Guardian is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Threat intelligence",
+        "description": "Feeds use HTTPS. Optional AbuseIPDB queries transmit public source IPs. Leave the key blank to retain the existing key.",
+        "data": {
+          "feeds_enabled": "Enable built-in feeds",
+          "abuseipdb_key": "AbuseIPDB API key (optional)",
+          "clear_key": "Remove saved API key"
+        }
+      }
+    }
+  },
+  "services": {
+    "sync_feeds": {
+      "name": "Synchronize feeds",
+      "description": "Refresh enabled threat feeds (five minute cooldown)."
+    },
+    "lookup_ip": {
+      "name": "Look up IP",
+      "description": "Check feed membership and optional AbuseIPDB reputation.",
+      "fields": {
+        "ip": {
+          "name": "IP address",
+          "description": "Public IPv4 or IPv6 address."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+title: HA Guardian
+views:
+  - title: Security Center
+    path: security-center
+    icon: mdi:shield-check
+    type: panel
+    cards:
+      - type: custom:ha-guardian-card

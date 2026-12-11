@@ -1,0 +1,3 @@
+# Contributing
+
+Open an issue for ordinary defects or feature proposals; use SECURITY.md for vulnerabilities. Submit focused pull requests with a description, affected Core versions and test evidence. Run `python3 tests/test_release.py` and `node --check www/ha_guardian/guardian-card.js`. For changes to enforcement, complete relevant controlled live tests in RELEASE_TESTS.md. Preserve native protections, explicit activation, allowlist precedence and rollback paths. Never submit secrets, personal audit logs or third-party datasets. By submitting a contribution you agree to license it under Apache 2.0 and confirm you have the right to do so. Clearly identify any third-party material and its license.

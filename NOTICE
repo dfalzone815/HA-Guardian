@@ -1,0 +1,7 @@
+HA Guardian Security Center
+Copyright 2026 Dan Falzone
+
+Licensed under the Apache License, Version 2.0.
+Home Assistant is a separate project; HA Guardian is an independent custom integration.
+IP Geolocation by DB-IP (https://db-ip.com), CC BY 4.0, downloaded separately.
+Threat intelligence feeds are provided by their respective publishers and are not distributed with this software. See README.md for sources and terms.

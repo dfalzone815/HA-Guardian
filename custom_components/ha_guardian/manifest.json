@@ -1,0 +1,13 @@
+{
+  "domain": "ha_guardian",
+  "name": "HA Guardian",
+  "version": "1.0.0-rc.6",
+  "config_flow": true,
+  "dependencies": [
+    "system_log",
+    "http"
+  ],
+  "codeowners": [],
+  "iot_class": "cloud_polling",
+  "integration_type": "service"
+}
