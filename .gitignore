@@ -1,0 +1,43 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Home Assistant private data
+.storage/
+secrets.yaml
+configuration.yaml
+ip_bans.yaml
+home-assistant.log*
+*.db
+*.db-shm
+*.db-wal
+
+# Guardian private data
+ha_guardian_checkpoints/
+ha_guardian_device_trust/
+ha_guardian_dtp_venv/
+
+# Credentials and certificates
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Build artifacts
+build/
+dist/
+*.zip
+*.tar.gz
+*.sha256
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
